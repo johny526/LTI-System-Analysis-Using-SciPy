@@ -52,6 +52,7 @@ plt.title("Impulse Response h(t)")
 plt.xlabel("Time (s)")
 plt.ylabel("Amplitude")
 plt.grid()
+plt.tight_layout()
 plt.show()
 
 # -------------------------------------------------
@@ -64,7 +65,7 @@ signals = [
 ]
 
 for title, x, y in signals:
-    plt.figure(figsize=(10,3))
+    plt.figure(figsize=(10, 3))
     plt.plot(t, x, label="Input")
     plt.plot(t, y, label="Output")
     plt.title(f"{title}: Input vs Output")
@@ -72,22 +73,33 @@ for title, x, y in signals:
     plt.ylabel("Amplitude")
     plt.legend()
     plt.grid()
+    plt.tight_layout()
     plt.show()
 
 # -------------------------------------------------
 # Frequency response plots
 # -------------------------------------------------
-plt.figure(figsize=(12,4))
+# -------------------------------------------------
+# Theoretical frequency response
+# -------------------------------------------------
+f = np.linspace(-10, 10, 2000)
 
-plt.subplot(1,2,1)
-plt.plot(f_h, H_mag)
+H = 1 / (a + 1j * 2 * np.pi * f)
+
+H_mag = np.abs(H)
+H_phase = np.angle(H)
+
+plt.figure(figsize=(12, 4))
+
+plt.subplot(1, 2, 1)
+plt.plot(f, H_mag)
 plt.title("Magnitude Response |H(f)|")
 plt.xlabel("Frequency (Hz)")
 plt.ylabel("Magnitude")
 plt.grid()
 
-plt.subplot(1,2,2)
-plt.plot(f_h, H_phase)
+plt.subplot(1, 2, 2)
+plt.plot(f, H_phase)
 plt.title("Phase Response ∠H(f)")
 plt.xlabel("Frequency (Hz)")
 plt.ylabel("Phase (rad)")
